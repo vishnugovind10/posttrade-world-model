@@ -9,5 +9,5 @@ These are falsifiable propositions, not findings.
 - H5: Prediction accuracy alone may not establish better decisions.
 - H6: Prediction uncertainty may increase under unseen shock combinations.
 
-v0.1 provides no evidence to accept or reject these claims. Testing requires explicit operational and financial shock mechanics, a documented target vector, grouped scenario holdouts, multiple seeds, baseline prediction models, uncertainty calibration and decision-focused metrics.
+Current evidence is bounded. H1 has not been tested with participant-level versus system-level optimisation. H2's propagation mechanisms are executable, but illustrative results are not external validation. H3 varies by scenario and seed; no general superiority claim is supported. H4 is supported only for selected aggregate next-state variables on the held-out synthetic seed split against a training-mean baseline. H5 is reflected in separating predictive metrics from the simulator's objective enumeration; better model prediction is not evidence of decision improvement. H6 has not been tested on unseen shock combinations. These are not findings about real institutions.
 

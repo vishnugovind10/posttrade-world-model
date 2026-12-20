@@ -1,6 +1,12 @@
 # Research gap and contribution
 
-The project does not establish that this combination is novel. Prior settlement simulators already support agent-based modelling. The proposed contribution is a focused, reproducible T+1-oriented workbench that exposes event traces, selected operational dependencies and policy comparisons, then can support an action-conditioned learned transition-model study.
+The project does not claim that settlement simulation or multi-agent settlement modelling is novel. BOF-PSS3 already provides substantial prior art. The proposed focus is a small, source-documented, open T+1 workbench that links operational readiness, custody resources, funding, queue policy and system events, then separately evaluates an action-conditioned learned transition model against simulator states.
 
-Current contribution: a basic synthetic event simulator and deterministic benchmark matrix. Not yet demonstrated: distinct strategic participant objectives, scenario-specific mechanics for every catalogue entry, actual Monte Carlo distributions, predictive model skill, calibrated uncertainty, or policy improvement. A future contribution requires these capabilities plus held-out evidence.
+Current implementation contributes:
 
+- Three interacting funds and linked manager, broker, custody, FX and CSD services.
+- Executable mechanics for eight scenarios, queue holds and retries, time deadlines, credit capacity, asset inventory and CSD outages.
+- Multiple seeds, policy comparisons, a transparent weighted enumeration objective, event traces and downloadable data.
+- One-step action-conditioned aggregate state prediction, seed-grouped calibration/test splits, a training-mean baseline, marginal conformal intervals and five-step counterfactual rollouts.
+
+Still unresolved: institution-level workflow fidelity, richer heterogeneous strategies, realistic FX/collateral and message protocols, distribution-shift tests on unseen shock compositions, policy robustness across broader designs, and empirical validation. Synthetic test gains demonstrate only that this chosen model predicts this chosen simulator distribution better than the specified baseline.
