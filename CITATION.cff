@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research workbench, please cite it as below."
+title: "PostTrade World Model"
+version: 0.1.0
+authors:
+  - family-names: Govind
+    given-names: Vishnu
+license: Apache-2.0
+repository-code: "https://github.com/vishnugovind10/posttrade-world-model"
