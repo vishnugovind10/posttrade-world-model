@@ -8,3 +8,4 @@ apps/web/node_modules/
 apps/web/.next/
 data/results.json
 /*.egg-info/
+*.tsbuildinfo

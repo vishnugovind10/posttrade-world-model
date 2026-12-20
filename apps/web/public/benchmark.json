@@ -1,0 +1,6421 @@
+{
+  "seed": 7,
+  "scenarios": [
+    "baseline",
+    "fx_delay",
+    "ops_delay",
+    "ssi_error",
+    "securities_shortfall",
+    "infrastructure_outage",
+    "collateral_haircut",
+    "cross_border_delay"
+  ],
+  "policies": [
+    "fifo",
+    "deadline",
+    "liquidity",
+    "coordinated"
+  ],
+  "results": [
+    {
+      "seed": 7,
+      "scenario": "baseline",
+      "policy": "fifo",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "baseline",
+      "policy": "deadline",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "baseline",
+      "policy": "liquidity",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "SETTLED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "baseline",
+      "policy": "coordinated",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "fx_delay",
+      "policy": "fifo",
+      "settled": 0,
+      "failed": 6,
+      "settlement_rate": 0.0,
+      "delay_units": 0,
+      "peak_liquidity": 0.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "fx_delay",
+      "policy": "deadline",
+      "settled": 0,
+      "failed": 6,
+      "settlement_rate": 0.0,
+      "delay_units": 0,
+      "peak_liquidity": 0.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "fx_delay",
+      "policy": "liquidity",
+      "settled": 0,
+      "failed": 6,
+      "settlement_rate": 0.0,
+      "delay_units": 0,
+      "peak_liquidity": 0.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "fx_delay",
+      "policy": "coordinated",
+      "settled": 0,
+      "failed": 6,
+      "settlement_rate": 0.0,
+      "delay_units": 0,
+      "peak_liquidity": 0.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "ops_delay",
+      "policy": "fifo",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 10,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 10,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 11,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 11,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 12,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 12,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 2
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 2
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 2
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "ops_delay",
+      "policy": "deadline",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 10,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 10,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 11,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 11,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 12,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 12,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 2
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 2
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 2
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "ops_delay",
+      "policy": "liquidity",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 10,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 10,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 11,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 11,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 12,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 12,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 2
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 2
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "SETTLED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 2
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "ops_delay",
+      "policy": "coordinated",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 10,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 10,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 11,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 11,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 12,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 12,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 2
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 2
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 2
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "ssi_error",
+      "policy": "fifo",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 8,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 8,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 9,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 9,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 3
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "ssi_error",
+      "policy": "deadline",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 8,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 8,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 9,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 9,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 3
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "ssi_error",
+      "policy": "liquidity",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 8,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 8,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 9,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 9,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 3
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "SETTLED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "ssi_error",
+      "policy": "coordinated",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 7,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 8,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 8,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 9,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 9,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 3
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "securities_shortfall",
+      "policy": "fifo",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "securities_shortfall",
+      "policy": "deadline",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "securities_shortfall",
+      "policy": "liquidity",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "SETTLED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "securities_shortfall",
+      "policy": "coordinated",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "infrastructure_outage",
+      "policy": "fifo",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "infrastructure_outage",
+      "policy": "deadline",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "infrastructure_outage",
+      "policy": "liquidity",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "SETTLED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "infrastructure_outage",
+      "policy": "coordinated",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "collateral_haircut",
+      "policy": "fifo",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "collateral_haircut",
+      "policy": "deadline",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "collateral_haircut",
+      "policy": "liquidity",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "SETTLED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "collateral_haircut",
+      "policy": "coordinated",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "cross_border_delay",
+      "policy": "fifo",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "cross_border_delay",
+      "policy": "deadline",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "cross_border_delay",
+      "policy": "liquidity",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "FAILED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "SETTLED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "scenario": "cross_border_delay",
+      "policy": "coordinated",
+      "settled": 1,
+      "failed": 5,
+      "settlement_rate": 0.16666666666666666,
+      "delay_units": 0,
+      "peak_liquidity": 900.0,
+      "events": [
+        {
+          "timestamp": 1,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-001",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 1,
+          "event_type": "settlement",
+          "participant": "csd",
+          "obligation": "TX-001",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "SETTLED",
+          "cause": "cash and securities available"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-002",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 2,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-002",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-003",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 3,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-003",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-004",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 4,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-004",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-005",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 5,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-005",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "confirmation",
+          "participant": "manager",
+          "obligation": "TX-006",
+          "previous_state": "CREATED",
+          "resulting_state": "CONFIRMED",
+          "cause": "allocation processed"
+        },
+        {
+          "timestamp": 6,
+          "event_type": "settlement_fail",
+          "participant": "csd",
+          "obligation": "TX-006",
+          "previous_state": "CONFIRMED",
+          "resulting_state": "FAILED",
+          "cause": "cash shortfall"
+        }
+      ],
+      "obligations": [
+        {
+          "id": "TX-001",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 105,
+          "currency": "EUR",
+          "deadline": 6,
+          "status": "SETTLED",
+          "cash_required": 525,
+          "delay": 0
+        },
+        {
+          "id": "TX-002",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 102,
+          "currency": "EUR",
+          "deadline": 7,
+          "status": "FAILED",
+          "cash_required": 510,
+          "delay": 0
+        },
+        {
+          "id": "TX-003",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 106,
+          "currency": "EUR",
+          "deadline": 8,
+          "status": "FAILED",
+          "cash_required": 530,
+          "delay": 0
+        },
+        {
+          "id": "TX-004",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 100,
+          "currency": "EUR",
+          "deadline": 9,
+          "status": "FAILED",
+          "cash_required": 500,
+          "delay": 0
+        },
+        {
+          "id": "TX-005",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 101,
+          "currency": "EUR",
+          "deadline": 10,
+          "status": "FAILED",
+          "cash_required": 505,
+          "delay": 0
+        },
+        {
+          "id": "TX-006",
+          "buyer": "fund",
+          "seller": "custodian",
+          "security": "SEC-A",
+          "quantity": 5,
+          "price": 108,
+          "currency": "EUR",
+          "deadline": 11,
+          "status": "FAILED",
+          "cash_required": 540,
+          "delay": 0
+        }
+      ]
+    }
+  ]
+}

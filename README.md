@@ -72,5 +72,5 @@ Synthetic inputs only; no market, custodian, CSD, FX or bank integration. There 
 
 ## License and citation
 
-Apache-2.0. Cite using [CITATION.cff](CITATION.cff). Website: pending verified production deployment.
+Apache-2.0. Cite using [CITATION.cff](CITATION.cff). Production workbench: [posttrade-world-model.vercel.app](https://posttrade-world-model.vercel.app).
 
